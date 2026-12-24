@@ -32,6 +32,36 @@ function target(path) {
 	return existsSync(index) ? index : null;
 }
 
+test("the homepage links to project homepages and the pinned showcase issue", () => {
+	const banner = html("/").querySelector('section[aria-label="Used By"]');
+	assert.ok(banner);
+	const links = banner.querySelectorAll("a");
+	const submit = links.pop();
+	assert.equal(submit.textContent.trim(), "Add yours");
+	assert.equal(
+		submit.getAttribute("href"),
+		"https://github.com/jamiedavenport/policystack/issues/182",
+	);
+	assert.deepEqual(
+		links.map((link) => link.getAttribute("href")),
+		[
+			"https://ides.day/",
+			"https://www.muesli.ing/",
+			"https://auvia.io/",
+			"https://www.murielmarketing.com/",
+		],
+	);
+	for (const link of links) {
+		const url = new URL(link.getAttribute("href"));
+		assert.equal(url.href, url.origin + "/");
+		const logo = link.querySelector("img");
+		assert.ok(link.textContent.trim() || logo?.getAttribute("alt"), url.href);
+		if (logo) assert.ok(target(logo.getAttribute("src")), url.href);
+	}
+	assert.doesNotMatch(read("index.md"), /<UsedBy/);
+	assert.doesNotMatch(read("llms-full.txt"), /<UsedBy/);
+});
+
 test("all legacy pages and Markdown endpoints survive", () => {
 	for (const route of routes) {
 		assert.ok(target(route), route);

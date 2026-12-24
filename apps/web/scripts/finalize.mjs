@@ -48,7 +48,8 @@ for (const name of await readdir("dist", { recursive: true })) {
 	if (!name.endsWith(".md") && name !== "llms-full.txt") continue;
 	const file = `dist/${name}`;
 	if (!(await stat(file)).isFile()) continue;
-	const body = await readFile(file, "utf8");
+	// Blume leaves the visual homepage banner as a literal tag in plain text.
+	const body = (await readFile(file, "utf8")).replace(/^<UsedBy \/>\n\n/m, "");
 	await writeFile(
 		file,
 		body

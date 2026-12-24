@@ -1,0 +1,92 @@
+<section class="not-prose my-10 grid gap-3 text-sm" aria-label="Used By">
+	<span class="text-muted-foreground">Used By</span>
+	<div class="logos relative isolate grid grid-cols-2 items-center gap-y-4 sm:grid-cols-4">
+		<a href="https://ides.day/" class="gap-1.5 text-[1.625rem] leading-(--text-xl--line-height) font-semibold tracking-tight">
+			<img src="/brand/ides.svg" width="10" height="30" alt="" />Ides
+		</a>
+		<a href="https://www.muesli.ing/" class="gap-1 text-[1.375rem] leading-(--text-lg--line-height) font-semibold tracking-tight">
+			<img src="/brand/muesli.svg" width="30" height="30" alt="" />Muesli
+		</a>
+		<a href="https://auvia.io/" class="text-xl leading-(--text-lg--line-height) tracking-[0.18em]"><strong class="font-black">Auvia</strong></a>
+		<a href="https://www.murielmarketing.com/">
+			<img src="/brand/muriel.svg" width="102" height="31" class="h-auto w-[6.35rem]" alt="Muriel" />
+		</a>
+	</div>
+	<a class="inline-flex min-h-11 items-center justify-self-end gap-1" href="https://github.com/jamiedavenport/policystack/issues/182">
+		Add yours
+		<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M4 12 12 4M4 4h8v8" />
+		</svg>
+	</a>
+</section>
+
+<style>
+	.logos {
+		--fade: 24%;
+		padding: 1.75rem 0.25rem;
+		background: var(--blume-foreground);
+		border-radius: var(--blume-radius);
+	}
+
+	@media (min-width: 40rem) {
+		.logos {
+			--fade: 38%;
+			padding: 2.65rem 0.75rem;
+		}
+	}
+
+	.logos::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		background: radial-gradient(circle, var(--blume-background) 0.7px, transparent 1px) center / 7px 7px;
+		mask-image: linear-gradient(black, transparent var(--fade), transparent calc(100% - var(--fade)), black);
+		opacity: 0.32;
+	}
+
+	a {
+		touch-action: manipulation;
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--blume-foreground);
+		outline-offset: 3px;
+	}
+
+	.logos a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		scroll-margin-block: 6rem;
+		font-weight: 600;
+		color: var(--blume-background);
+		text-decoration: none;
+	}
+
+	.logos strong {
+		color: inherit;
+	}
+
+	.logos a:focus-visible {
+		outline-color: var(--blume-background);
+		outline-offset: -3px;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.logos:has(a:hover) a:not(:hover, :focus-visible) {
+			opacity: 0.64;
+		}
+	}
+
+	.logos img {
+		margin: 0;
+		filter: invert(1);
+	}
+
+	:global([data-theme="dark"]) .logos img {
+		filter: none;
+	}
+</style>

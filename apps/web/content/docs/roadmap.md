@@ -36,6 +36,6 @@ Continue compatible improvements on V1. V2 will require explicit migration guida
 
 ## Become a design partner
 
-We are looking for real data journeys, current consent and policy workflows, integration constraints, and reviewers who can evaluate the result. Contact [jamie@policystack.dev](mailto:jamie@policystack.dev) to discuss participation. There are no implied private features or delivery guarantees.
+We are looking for real data journeys, current consent and policy workflows, integration constraints, and reviewers who can evaluate the result. Contact [x@jxd.dev](mailto:x@jxd.dev) to discuss participation. There are no implied private features or delivery guarantees.
 
 The [working design decisions](https://github.com/jamiedavenport/policystack/blob/main/docs/v2.md) distinguish accepted direction from unresolved implementation questions.
